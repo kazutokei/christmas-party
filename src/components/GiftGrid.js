@@ -1,4 +1,5 @@
 import React from 'react';
+import { Gift, Lock, Ban } from 'lucide-react';
 
 function GiftGrid({ players, myPlayer, isMyTurn, myBroughtGift, onPick }) {
   const isSpectator = !myPlayer;
@@ -10,23 +11,32 @@ function GiftGrid({ players, myPlayer, isMyTurn, myBroughtGift, onPick }) {
         const takenBy = players.find(p => p.picked_number === num);
         const isMine = myPlayer && takenBy?.id === myPlayer.id;
         const isMyBrought = myPlayer && (num === myBroughtGift);
-        
-        // Logic: Disable if taken, if it's my own gift, if not my turn, or if I'm just watching
+
         const disabled = !!takenBy || isMyBrought || !isMyTurn || isSpectator;
 
         return (
-          <button 
-            key={num} 
-            className={`gift-box-btn ${takenBy?'taken':''} ${isMine?'mine':''} ${isMyBrought?'disabled-own':''}`} 
-            onClick={() => !disabled && onPick(num)} 
+          <button
+            key={num}
+            className={`gift-box-btn ${takenBy ? 'taken' : ''} ${isMine ? 'mine' : ''} ${isMyBrought ? 'disabled-own' : ''}`}
+            onClick={() => !disabled && onPick(num)}
             disabled={disabled}
+            style={{ fontVariantNumeric: 'tabular-nums', gap: '4px' }}
           >
             {takenBy ? (
-              <span style={{fontSize:'0.8rem'}}>🔒<br/>{takenBy.name}</span>
+              <>
+                <Lock size={16} strokeWidth={1.5} />
+                <span style={{ fontSize: '0.8rem', fontWeight: 500 }}>{takenBy.name}</span>
+              </>
             ) : isMyBrought ? (
-              <span style={{fontSize:'0.7rem'}}>🚫<br/>MY GIFT</span>
+              <>
+                <Ban size={16} strokeWidth={1.5} />
+                <span style={{ fontSize: '0.75rem', fontWeight: 500 }}>Your gift</span>
+              </>
             ) : (
-              `🎁 #${num}`
+              <>
+                <Gift size={18} strokeWidth={1.5} />
+                <span style={{ fontSize: '0.95rem', fontWeight: 600 }}>#{num}</span>
+              </>
             )}
           </button>
         );
